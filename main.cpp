@@ -23,6 +23,8 @@ private:
 node<K, V>*head;
 node<K, V>*tail;
 public:
+    linked_list(const linked_list&) = delete;
+    linked_list& operator=(const linked_list&) = delete;
     linked_list(){
         head = new node<K, V>();
         tail = new node<K, V>();
@@ -105,12 +107,16 @@ public:
 template <typename K, typename V>
 class LRUCache {
 private:
-    int capacity;
+    size_t capacity;
     std::unordered_map<K, node<K, V>*> cacheMap;
     linked_list<K, V> cacheList;
 public:
+    LRUCache(const LRUCache&) = delete;
+    LRUCache& operator=(const LRUCache&) = delete;
+    LRUCache(LRUCache&&) = delete;
+    LRUCache& operator=(LRUCache&&) = delete;
     LRUCache(int c){
-        capacity=c;
+        capacity = c > 0 ? static_cast<size_t>(c) : 0;
     }
 
     node<K,V>*get(K key){
